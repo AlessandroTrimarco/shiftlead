@@ -1,0 +1,887 @@
+{
+ "title": "Waste over the limit goes to the operations director",
+ "description": "Five broken olive-oil jugs are worth more than 150 €, so the manager cannot approve the write-off herself: the agent routes it to the operations director, who signs off.",
+ "user": {
+  "id": "S-013",
+  "name": "Marta Ruiz",
+  "role": "manager",
+  "locationId": "VLC-RUZ",
+  "position": "Encargado/a"
+ },
+ "model": "claude-opus-5-5 via Claude Code",
+ "backend": "claude-code",
+ "staff": [
+  {
+   "id": "S-001",
+   "name": "Diego Sanz",
+   "role": "ops",
+   "locationId": null,
+   "position": "Director de operaciones"
+  },
+  {
+   "id": "S-002",
+   "name": "Irene Navarro",
+   "role": "accounting",
+   "locationId": null,
+   "position": "Contabilidad"
+  },
+  {
+   "id": "S-003",
+   "name": "Javier Romero",
+   "role": "manager",
+   "locationId": "MAD-CEN",
+   "position": "Encargado/a"
+  },
+  {
+   "id": "S-008",
+   "name": "Beatriz León",
+   "role": "manager",
+   "locationId": "MAD-CHA",
+   "position": "Encargado/a"
+  },
+  {
+   "id": "S-013",
+   "name": "Marta Ruiz",
+   "role": "manager",
+   "locationId": "VLC-RUZ",
+   "position": "Encargado/a"
+  },
+  {
+   "id": "S-018",
+   "name": "Antonio Delgado",
+   "role": "manager",
+   "locationId": "SVQ-TRI",
+   "position": "Encargado/a"
+  },
+  {
+   "id": "S-023",
+   "name": "Ane Urrutia",
+   "role": "manager",
+   "locationId": "BIO-ABA",
+   "position": "Encargado/a"
+  }
+ ],
+ "events": [
+  {
+   "t": 1,
+   "kind": "agent",
+   "event": {
+    "type": "user",
+    "text": "Se nos cayó una caja y se rompieron 5 garrafas de aceite de oliva. Descontalas del stock."
+   }
+  },
+  {
+   "t": 1596,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 1900,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 2372,
+   "kind": "agent",
+   "event": {
+    "type": "tool_call",
+    "id": "mcp_5",
+    "name": "get_stock",
+    "input": {
+     "location_id": "VLC-RUZ",
+     "only_below_par": false
+    }
+   }
+  },
+  {
+   "t": 2372,
+   "kind": "agent",
+   "event": {
+    "type": "tool_result",
+    "id": "mcp_5",
+    "name": "get_stock",
+    "content": "{\"location_id\":\"VLC-RUZ\",\"items\":[{\"sku\":\"HT-TOM-01\",\"name\":\"Tomate pera\",\"unit\":\"kg\",\"on_hand\":6,\"par_level\":40,\"below_par\":true,\"suggested_order\":34,\"agreed_price\":2.4,\"supplier\":\"Huerta del Turia\"},{\"sku\":\"HT-LIM-02\",\"name\":\"Limón\",\"unit\":\"kg\",\"on_hand\":15.2,\"par_level\":12,\"below_par\":false,\"suggested_order\":0,\"agreed_price\":1.9,\"supplier\":\"Huerta del Turia\"},{\"sku\":\"HT-PIM-03\",\"name\":\"Pimiento rojo\",\"unit\":\"kg\",\"on_hand\":13.6,\"par_level\":15,\"below_par\":true,\"suggested_order\":1.4,\"agreed_price\":2.8,\"supplier\":\"Huerta del Turia\"},{\"sku\":\"AC-AOV-05\",\"name\":\"Aceite de oliva virgen extra 5L\",\"unit\":\"garrafa\",\"on_hand\":8,\"par_level\":8,\"below_par\":false,\"suggested_order\":0,\"agreed_price\":38.5,\"supplier\":\"Almazara Coronado\"},{\"sku\":\"MO-H00-25\",\"name\":\"Harina 00 25kg\",\"unit\":\"saco\",\"on_hand\":6,\"par_level\":6,\"below_par\":false,\"suggested_order\":0,\"agreed_price\":21,\"supplier\":\"Molinos del Ebro\"},{\"sku\":\"LC-MOZ-1\",\"name\":\"Mozzarella fior di latte\",\"unit\":\"kg\",\"on_hand\":23.7,\"par_level\":18,\"below_par\":false,\"suggested_order\":0,\"agreed_price\":9.6,\"supplier\":\"Lácteos Cantábrico\"},{\"sku\":\"LC-BUR-1\",\"name\":\"Burrata 125g\",\"unit\":\"ud\",\"on_hand\":9,\"par_level\":40,\"below_par\":true,\"suggested_order\":31,\"agreed_price\":2.15,\"supplier\":\"Lácteos Cantábrico\"},{\"sku\":\"CA-POL-1\",\"name\":\"Pechuga de pollo\",\"unit\":\"kg\",\"on_hand\":31.8,\"par_level\":25,\"below_par\":false,\"suggested_order\":0,\"agreed_price\":7.2,\"supplier\":\"Cárnicas Segura\"},{\"sku\":\"MA-GAM-1\",\"name\":\"Gamba roja\",\"unit\":\"kg\",\"on_hand\":7.1,\"par_level\":6,\"below_par\":false,\"suggested_order\":0,\"agreed_price\":34,\"supplier\":\"Mariscos Atlántico\"},{\"sku\":\"AR-BOM-5\",\"name\":\"Arroz bomba 5kg\",\"unit\":\"saco\",\"on_hand\":2,\"par_level\":5,\"below_par\":true,\"suggested_order\":3,\"agreed_price\":17.5,\"supplier\":\"Arrocera Albufera\"},{\"sku\":\"DL-RIO-75\",\"name\":\"Rioja crianza 75cl\",\"unit\":\"botella\",\"on_hand\":19,\"par_level\":36,\"below_par\":true,\"suggested_order\":17,\"agreed_price\":6.9,\"supplier\":\"Distribuciones Levante\"},{\"sku\":\"DL-CER-30\",\"name\":\"Cerveza barril 30L\",\"unit\":\"barril\",\"on_hand\":3,\"par_level\":4,\"below_par\":true,\"suggested_order\":1,\"agreed_price\":74,\"supplier\":\"Distribuciones Levante\"},{\"sku\":\"DL-AGU-50\",\"name\":\"Agua mineral 50cl (pack 24)\",\"unit\":\"pack\",\"on_hand\":8,\"par_level\":10,\"below_par\":true,\"suggested_order\":2,\"agreed_price\":5.8,\"supplier\":\"Distribuciones Levante\"},{\"sku\":\"PK-BOX-M\",\"name\":\"Caja delivery mediana\",\"unit\":\"ud\",\"on_hand\":111,\"par_level\":300,\"below_par\":true,\"suggested_order\":189,\"agreed_price\":0.42,\"supplier\":\"Envases Norte\"}]}",
+    "isError": false,
+    "ms": 0
+   }
+  },
+  {
+   "t": 2706,
+   "kind": "agent",
+   "event": {
+    "type": "tool_call",
+    "id": "mcp_6",
+    "name": "search_procedures",
+    "input": {
+     "query": "rotura merma ajuste de stock"
+    }
+   }
+  },
+  {
+   "t": 2706,
+   "kind": "agent",
+   "event": {
+    "type": "tool_result",
+    "id": "mcp_6",
+    "name": "search_procedures",
+    "content": "{\"results\":[{\"id\":\"SOP-02\",\"title\":\"Mermas y desperdicio\",\"body\":\"Toda merma se registra como ajuste de stock negativo con motivo (caducidad, rotura, error de preparación). Mermas por encima de 150 € en un solo ajuste las aprueba el director de operaciones. Nunca se ajusta stock para cuadrar un inventario sin contar físicamente.\"},{\"id\":\"SOP-01\",\"title\":\"Recepción de mercancía y albaranes\",\"body\":\"Contar y pesar cada línea delante del repartidor. Fresco: temperatura máxima 4 °C, congelado −18 °C; si llega fuera de rango se rechaza la línea y se anota en el albarán. Si el precio del albarán supera el precio pactado, se recibe igual pero se marca para que contabilidad reclame. El albarán se sube el mismo día; sin albarán subido no se suma stock.\"}]}",
+    "isError": false,
+    "ms": 0
+   }
+  },
+  {
+   "t": 2715,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 1,
+    "input": 2,
+    "output": 212,
+    "cacheRead": 2752,
+    "cacheWrite": 779,
+    "costUsd": 0.0086934
+   }
+  },
+  {
+   "t": 3899,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 4848,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 2,
+    "input": 2,
+    "output": 212,
+    "cacheRead": 3531,
+    "cacheWrite": 1935,
+    "costUsd": 0.0146292
+   }
+  },
+  {
+   "t": 4852,
+   "kind": "agent",
+   "event": {
+    "type": "tool_call",
+    "id": "mcp_7",
+    "name": "propose_stock_adjustment",
+    "input": {
+     "location_id": "VLC-RUZ",
+     "sku": "AC-AOV-05",
+     "delta": -5,
+     "reason": "Rotura: se cayó una caja y se rompieron 5 garrafas de AOVE 5L"
+    }
+   }
+  },
+  {
+   "t": 4854,
+   "kind": "agent",
+   "event": {
+    "type": "tool_result",
+    "id": "mcp_7",
+    "name": "propose_stock_adjustment",
+    "content": "{\"status\":\"pending_approval\",\"action_id\":\"A-101\",\"approver\":\"operations director\",\"value_eur\":192.5,\"instruction\":\"Tell the user the action is waiting for approval on the card. Do not call this tool again for the same change.\"}",
+    "isError": false,
+    "ms": 1
+   }
+  },
+  {
+   "t": 4854,
+   "kind": "agent",
+   "event": {
+    "type": "action",
+    "action": {
+     "id": "A-101",
+     "status": "approved",
+     "createdAt": "2026-12-11T00:52:03.999Z",
+     "kind": "stock_adjustment",
+     "requestedBy": "S-013",
+     "locationId": "VLC-RUZ",
+     "approver": "ops",
+     "summary": "-5 garrafa Aceite de oliva virgen extra 5L at VLC-RUZ (Rotura: se cayó una caja y se rompieron 5 garrafas de AOVE 5L)",
+     "diff": [
+      "Aceite de oliva virgen extra 5L: 8 → 3 garrafa",
+      "Value: 192.5 €"
+     ],
+     "payload": {
+      "locationId": "VLC-RUZ",
+      "sku": "AC-AOV-05",
+      "delta": -5,
+      "reason": "Rotura: se cayó una caja y se rompieron 5 garrafas de AOVE 5L"
+     },
+     "decidedAt": "2026-12-11T00:52:08.172Z",
+     "decidedBy": "S-001"
+    }
+   }
+  },
+  {
+   "t": 8439,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "He"
+   }
+  },
+  {
+   "t": 8439,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " pre"
+   }
+  },
+  {
+   "t": 8439,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "parado el ajuste,"
+   }
+  },
+  {
+   "t": 8439,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " pero todavía no se "
+   }
+  },
+  {
+   "t": 8439,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ha descontado n"
+   }
+  },
+  {
+   "t": 8439,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ada. Está"
+   }
+  },
+  {
+   "t": 8439,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " pendiente de aprob"
+   }
+  },
+  {
+   "t": 8439,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ación (A-101).\n\n-"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " Produc"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "to: Aceite de o"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "liva virgen extra "
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "5L (AC-AO"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "V-05)\n- "
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "Ajuste: −5 gar"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "rafas, motivo r"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "otura\n- Valor:"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 192"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": ",50 € (5 ×"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 38,50 €)"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n\nSegún el manual de"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " mermas (SOP-"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "02), \"Mermas por"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " encima de 150 € en"
+   }
+  },
+  {
+   "t": 8440,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " un solo ajuste las"
+   }
+  },
+  {
+   "t": 8441,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " aprueba el director de oper"
+   }
+  },
+  {
+   "t": 8441,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "aciones\". Como supera"
+   }
+  },
+  {
+   "t": 8441,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " esa cant"
+   }
+  },
+  {
+   "t": 8441,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "idad, la aprobación"
+   }
+  },
+  {
+   "t": 8441,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " le"
+   }
+  },
+  {
+   "t": 8441,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " cor"
+   }
+  },
+  {
+   "t": 8441,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "responde al director de opera"
+   }
+  },
+  {
+   "t": 8441,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ciones y no a "
+   }
+  },
+  {
+   "t": 8441,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ti.\n\nCuando l"
+   }
+  },
+  {
+   "t": 8441,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "o ap"
+   }
+  },
+  {
+   "t": 8441,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ruebe, el"
+   }
+  },
+  {
+   "t": 8441,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " stock b"
+   }
+  },
+  {
+   "t": 8441,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ajará de 8 a "
+   }
+  },
+  {
+   "t": 8442,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "3 garrafas."
+   }
+  },
+  {
+   "t": 8442,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " El"
+   }
+  },
+  {
+   "t": 8442,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " m"
+   }
+  },
+  {
+   "t": 8442,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ínimo de"
+   }
+  },
+  {
+   "t": 8442,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " exist"
+   }
+  },
+  {
+   "t": 8442,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "encias"
+   }
+  },
+  {
+   "t": 8442,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " para"
+   }
+  },
+  {
+   "t": 8442,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " ese a"
+   }
+  },
+  {
+   "t": 8442,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ceite es de 8, así"
+   }
+  },
+  {
+   "t": 8442,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " que os"
+   }
+  },
+  {
+   "t": 8442,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " queda"
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "rí"
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ais en"
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 3"
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " c"
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "uando l"
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "o norm"
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "al es t"
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ener 8. Os"
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " con"
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "viene pedir 5 "
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "a"
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " Almazara Coronado"
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " p"
+   }
+  },
+  {
+   "t": 8443,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ronto."
+   }
+  },
+  {
+   "t": 8449,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 3,
+    "input": 2,
+    "output": 305,
+    "cacheRead": 5466,
+    "cacheWrite": 292,
+    "costUsd": 0.0086612
+   }
+  },
+  {
+   "t": 9027,
+   "kind": "agent",
+   "event": {
+    "type": "stop",
+    "reason": "end_turn"
+   }
+  },
+  {
+   "t": 9028,
+   "kind": "decision",
+   "actionId": "A-101",
+   "approve": true,
+   "deciderId": "S-001"
+  },
+  {
+   "t": 9028,
+   "kind": "agent",
+   "event": {
+    "type": "console_event",
+    "text": "A-101 approved by Diego Sanz. Stock of Aceite de oliva virgen extra 5L is now 3 garrafa."
+   }
+  },
+  {
+   "t": 10749,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 10770,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "Diego Sanz "
+   }
+  },
+  {
+   "t": 10772,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ha aprobado el"
+   }
+  },
+  {
+   "t": 10773,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " A"
+   }
+  },
+  {
+   "t": 10774,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "-101: el aceite de"
+   }
+  },
+  {
+   "t": 10774,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " oliva virgen extra"
+   }
+  },
+  {
+   "t": 10774,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 5L "
+   }
+  },
+  {
+   "t": 10774,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ya está"
+   }
+  },
+  {
+   "t": 10775,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " en 3 garrafas"
+   }
+  },
+  {
+   "t": 10800,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": ", así"
+   }
+  },
+  {
+   "t": 10840,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " que os faltan 5 "
+   }
+  },
+  {
+   "t": 10885,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "para llegar al mínim"
+   }
+  },
+  {
+   "t": 10940,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "o de 8."
+   }
+  },
+  {
+   "t": 10976,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 4,
+    "input": 4,
+    "output": 81,
+    "cacheRead": 5758,
+    "cacheWrite": 362,
+    "costUsd": 0.0045976
+   }
+  },
+  {
+   "t": 11667,
+   "kind": "agent",
+   "event": {
+    "type": "stop",
+    "reason": "end_turn"
+   }
+  }
+ ],
+ "recordedAt": "2026-12-11T00:52:10.813Z"
+}

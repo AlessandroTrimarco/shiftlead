@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shiftlead · AI operations agent for restaurant chains</title>
+  <meta name="description" content="A Claude-powered operations agent for multi-location restaurants: chat on the phone, tools over the POS, human approval before every change." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="favicon.svg" alt="" width="30" height="30" />
+      <div>
+        <div class="name">Shiftlead</div>
+        <div class="tag">AI operations agent for restaurant chains · built on Claude</div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="tablist" aria-label="Mode">
+        <button id="mode-replay" class="on" role="tab">Replay</button>
+        <button id="mode-live" role="tab">Live</button>
+      </div>
+      <label class="field" id="scenario-field">Scenario
+        <select id="scenario"></select>
+      </label>
+      <label class="field hidden" id="user-field">Acting as
+        <select id="user"></select>
+      </label>
+      <div class="player" id="player">
+        <button id="play" title="Play / pause">▶</button>
+        <button id="restart" title="Restart">↺</button>
+        <select id="speed" title="Speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
+      </div>
+      <button id="reset" class="ghost hidden" title="Reset the demo chain">Reset data</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="chat-head">
+          <div class="avatar">S</div>
+          <div>
+            <div class="who">Shiftlead</div>
+            <div class="status" id="status">online</div>
+          </div>
+          <div class="as" id="as-badge"></div>
+        </div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <form class="composer" id="composer">
+          <input id="input" autocomplete="off" placeholder="Message" disabled />
+          <button id="send" disabled aria-label="Send">➤</button>
+        </form>
+      </div>
+      <p class="scenario-desc" id="scenario-desc"></p>
+    </section>
+
+    <section class="console">
+      <div class="panel metrics">
+        <div class="metric"><span id="m-steps">0</span><label>model steps</label></div>
+        <div class="metric"><span id="m-tools">0</span><label>tool calls</label></div>
+        <div class="metric"><span id="m-cache">–</span><label>cache hit</label></div>
+        <div class="metric"><span id="m-tokens">0</span><label>tokens</label></div>
+        <div class="metric"><span id="m-cost">$0.000</span><label>cost</label></div>
+      </div>
+
+      <div class="grid2">
+        <div class="panel trace-panel">
+          <h2>Agent trace <small id="model-name"></small></h2>
+          <ol class="trace" id="trace"></ol>
+        </div>
+        <div class="col">
+          <div class="panel">
+            <h2>Approval queue</h2>
+            <div id="approvals" class="approvals"><p class="empty">Nothing waiting. Every change the agent proposes lands here first.</p></div>
+          </div>
+          <div class="panel">
+            <h2>Audit log</h2>
+            <ul id="audit" class="audit"><li class="empty">No changes yet.</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel how">
+        <h2>How it works</h2>
+        <div class="flow">
+          <div><b>Chat</b><span>Managers write in plain language from their phone.</span></div>
+          <div><b>Claude</b><span>Plans, calls tools in parallel, reads delivery-note photos.</span></div>
+          <div><b>Tools</b><span>Typed, permission-checked access to POS, stock and shifts.</span></div>
+          <div><b>Approval</b><span>Writes are queued. A person approves the exact diff.</span></div>
+          <div><b>Audit</b><span>Every proposal and decision is logged.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Fictional chain and data. Replays are recorded runs of the real agent; <b>Live</b> needs the local server and your own Claude API key.
+    <a href="https://github.com/" id="repo-link">Source on GitHub</a>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

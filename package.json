@@ -1,0 +1,28 @@
+{
+  "name": "shiftlead",
+  "version": "0.1.0",
+  "description": "An AI operations agent for multi-location restaurants: WhatsApp-style chat, tool use over the POS, human approval before every write, vision on supplier delivery notes, and an eval suite.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "tsx src/server/main.ts",
+    "start": "tsx src/server/main.ts",
+    "cli": "tsx src/cli.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "evals": "tsx evals/run.ts",
+    "record": "tsx scripts/record-demos.ts",
+    "assets": "tsx scripts/make-delivery-notes.ts",
+    "build:site": "tsx scripts/build-site.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0"
+  }
+}

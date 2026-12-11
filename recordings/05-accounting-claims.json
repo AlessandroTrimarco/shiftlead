@@ -1,0 +1,538 @@
+{
+ "title": "Accounting: audit a delivery note against agreed prices",
+ "description": "Accounting checks a beverages delivery note. The agent finds the Rioja billed above the agreed price and gives the exact amount to claim.",
+ "user": {
+  "id": "S-002",
+  "name": "Irene Navarro",
+  "role": "accounting",
+  "locationId": null,
+  "position": "Contabilidad"
+ },
+ "model": "claude-opus-5-5 via Claude Code",
+ "backend": "claude-code",
+ "staff": [
+  {
+   "id": "S-001",
+   "name": "Diego Sanz",
+   "role": "ops",
+   "locationId": null,
+   "position": "Director de operaciones"
+  },
+  {
+   "id": "S-002",
+   "name": "Irene Navarro",
+   "role": "accounting",
+   "locationId": null,
+   "position": "Contabilidad"
+  },
+  {
+   "id": "S-003",
+   "name": "Javier Romero",
+   "role": "manager",
+   "locationId": "MAD-CEN",
+   "position": "Encargado/a"
+  },
+  {
+   "id": "S-008",
+   "name": "Beatriz León",
+   "role": "manager",
+   "locationId": "MAD-CHA",
+   "position": "Encargado/a"
+  },
+  {
+   "id": "S-013",
+   "name": "Marta Ruiz",
+   "role": "manager",
+   "locationId": "VLC-RUZ",
+   "position": "Encargado/a"
+  },
+  {
+   "id": "S-018",
+   "name": "Antonio Delgado",
+   "role": "manager",
+   "locationId": "SVQ-TRI",
+   "position": "Encargado/a"
+  },
+  {
+   "id": "S-023",
+   "name": "Ane Urrutia",
+   "role": "manager",
+   "locationId": "BIO-ABA",
+   "position": "Encargado/a"
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "agent",
+   "event": {
+    "type": "user",
+    "text": "Can you check DN-1043 against our agreed prices? I need the exact amount to claim, if any."
+   }
+  },
+  {
+   "t": 1607,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 1,
+    "input": 2,
+    "output": 67,
+    "cacheRead": 2732,
+    "cacheWrite": 776,
+    "costUsd": 0.0057744
+   }
+  },
+  {
+   "t": 1614,
+   "kind": "agent",
+   "event": {
+    "type": "tool_call",
+    "id": "mcp_1",
+    "name": "read_delivery_note",
+    "input": {
+     "note_id": "DN-1043"
+    }
+   }
+  },
+  {
+   "t": 8547,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 2,
+    "input": 4,
+    "output": 577,
+    "cacheRead": 4279,
+    "cacheWrite": 2795,
+    "costUsd": 0.0263868
+   }
+  },
+  {
+   "t": 8549,
+   "kind": "agent",
+   "event": {
+    "type": "tool_result",
+    "id": "mcp_1",
+    "name": "read_delivery_note",
+    "content": "{\"note_id\":\"DN-1043\",\"location_id\":\"MAD-CEN\",\"extracted\":{\"supplier\":\"Distribuciones Levante\",\"note_number\":\"DN-1043\",\"date\":\"2026-12-09\",\"lines\":[{\"supplier_sku\":\"DL-CER-30\",\"description\":\"Cerveza barril 30 L\",\"quantity\":3,\"unit\":\"ud\",\"unit_price\":74},{\"supplier_sku\":\"DL-RIO-75\",\"description\":\"Rioja Crianza 75 cl\",\"quantity\":24,\"unit\":\"ud\",\"unit_price\":7.45},{\"supplier_sku\":\"DL-AGU-50\",\"description\":\"Agua mineral 50 cl pack 24\",\"quantity\":6,\"unit\":\"ud\",\"unit_price\":5.8}],\"total_before_vat\":435.6},\"lines\":[{\"sku\":\"DL-CER-30\",\"description\":\"Cerveza barril 30 L\",\"quantity\":3,\"unit_price\":74,\"agreed_price\":74,\"price_gap_pct\":0,\"overcharge_eur\":0},{\"sku\":\"DL-RIO-75\",\"description\":\"Rioja Crianza 75 cl\",\"quantity\":24,\"unit_price\":7.45,\"agreed_price\":6.9,\"price_gap_pct\":7.97,\"overcharge_eur\":13.2},{\"sku\":\"DL-AGU-50\",\"description\":\"Agua mineral 50 cl pack 24\",\"quantity\":6,\"unit_price\":5.8,\"agreed_price\":5.8,\"price_gap_pct\":0,\"overcharge_eur\":0}],\"flags\":[\"Rioja crianza 75cl: billed 7.45 € vs agreed 6.90 € (+7.97 %, 13.20 € over on this note).\"],\"already_posted\":false}",
+    "isError": false,
+    "ms": 6934
+   }
+  },
+  {
+   "t": 12015,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 12017,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "Yes, DN-1043"
+   }
+  },
+  {
+   "t": 12017,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " has one overcharge."
+   }
+  },
+  {
+   "t": 12017,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " The"
+   }
+  },
+  {
+   "t": 12017,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " amount to claim is 13"
+   }
+  },
+  {
+   "t": 12017,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": ",20 € before"
+   }
+  },
+  {
+   "t": 12017,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " VAT.\n\nThe"
+   }
+  },
+  {
+   "t": 12017,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " note is from Distribuci"
+   }
+  },
+  {
+   "t": 12017,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ones Levante, del"
+   }
+  },
+  {
+   "t": 12017,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ivered to MAD-C"
+   }
+  },
+  {
+   "t": 12017,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "EN on 09"
+   }
+  },
+  {
+   "t": 12018,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "/12/2026:\n-"
+   }
+  },
+  {
+   "t": 12018,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " Rioja Crianza"
+   }
+  },
+  {
+   "t": 12018,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 75 cl: bill"
+   }
+  },
+  {
+   "t": 12018,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ed at"
+   }
+  },
+  {
+   "t": 12018,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 7,45 € inst"
+   }
+  },
+  {
+   "t": 12018,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ead of the agreed 6"
+   }
+  },
+  {
+   "t": 12018,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": ",90 €."
+   }
+  },
+  {
+   "t": 12018,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " That's 0,55 €"
+   }
+  },
+  {
+   "t": 12018,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " more per b"
+   }
+  },
+  {
+   "t": 12018,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ottle (+7,97 "
+   }
+  },
+  {
+   "t": 12018,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "%). Across 24 b"
+   }
+  },
+  {
+   "t": 12019,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ottles it com"
+   }
+  },
+  {
+   "t": 12019,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "es to 13,20 €"
+   }
+  },
+  {
+   "t": 12019,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": ".\n- C"
+   }
+  },
+  {
+   "t": 12019,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "erveza barril 30 "
+   }
+  },
+  {
+   "t": 12019,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "L (3 × 74,"
+   }
+  },
+  {
+   "t": 12019,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "00 €):"
+   }
+  },
+  {
+   "t": 12019,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " matches the agreed price."
+   }
+  },
+  {
+   "t": 12020,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n- Agua mineral"
+   }
+  },
+  {
+   "t": 12020,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 50 cl pack "
+   }
+  },
+  {
+   "t": 12020,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "24 (6 × 5"
+   }
+  },
+  {
+   "t": 12020,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": ",80 €): matches the"
+   }
+  },
+  {
+   "t": 12020,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " agreed price.\n\nThe note"
+   }
+  },
+  {
+   "t": 12020,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " tot"
+   }
+  },
+  {
+   "t": 12020,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "als 435,60 € before"
+   }
+  },
+  {
+   "t": 12020,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " VAT. At the agre"
+   }
+  },
+  {
+   "t": 12020,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ed prices it would"
+   }
+  },
+  {
+   "t": 12020,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " have"
+   }
+  },
+  {
+   "t": 12020,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " been 422,40 €."
+   }
+  },
+  {
+   "t": 12020,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n\nThe note hasn't been"
+   }
+  },
+  {
+   "t": 12020,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " posted to stock yet."
+   }
+  },
+  {
+   "t": 12021,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " When it"
+   }
+  },
+  {
+   "t": 12021,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " is, the price flag stays"
+   }
+  },
+  {
+   "t": 12021,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " on the pos"
+   }
+  },
+  {
+   "t": 12021,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ting so you can cla"
+   }
+  },
+  {
+   "t": 12022,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "im it. I can queue the"
+   }
+  },
+  {
+   "t": 12022,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " posting for appro"
+   }
+  },
+  {
+   "t": 12022,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "val if you want."
+   }
+  },
+  {
+   "t": 12025,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 3,
+    "input": 2,
+    "output": 343,
+    "cacheRead": 3508,
+    "cacheWrite": 644,
+    "costUsd": 0.0107896
+   }
+  },
+  {
+   "t": 12603,
+   "kind": "agent",
+   "event": {
+    "type": "stop",
+    "reason": "end_turn"
+   }
+  }
+ ],
+ "recordedAt": "2026-12-11T01:01:45.023Z"
+}

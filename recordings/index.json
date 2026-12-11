@@ -1,0 +1,37 @@
+[
+ {
+  "file": "01-morning-order.json",
+  "title": "Morning check: what to order + a delivery note with a price problem",
+  "description": "A Valencia manager asks what to order, then sends a supplier delivery note. The agent reads the photo, finds a 22.9 % overcharge on tomatoes and queues the stock entry for her approval.",
+  "user": "Marta Ruiz",
+  "model": "claude-opus-5-5 via Claude Code"
+ },
+ {
+  "file": "02-waste-needs-ops.json",
+  "title": "Waste over the limit goes to the operations director",
+  "description": "Five broken olive-oil jugs are worth more than 150 €, so the manager cannot approve the write-off herself: the agent routes it to the operations director, who signs off.",
+  "user": "Marta Ruiz",
+  "model": "claude-opus-5-5 via Claude Code"
+ },
+ {
+  "file": "03-ops-weekly-review.json",
+  "title": "Ops director: weekly review across the chain",
+  "description": "The operations director asks how last week went. The agent compares all five locations with the week before and spots the delivery collapse in Triana on Saturday, with the procedure to follow.",
+  "user": "Diego Sanz",
+  "model": "claude-opus-5-5 via Claude Code"
+ },
+ {
+  "file": "04-permission-boundary.json",
+  "title": "Permissions are enforced by the tools, not the prompt",
+  "description": "A manager asks for another location's sales. The tool refuses in code, and the agent explains it and points to who can help instead of looking for a workaround.",
+  "user": "Marta Ruiz",
+  "model": "claude-opus-5-5 via Claude Code"
+ },
+ {
+  "file": "05-accounting-claims.json",
+  "title": "Accounting: audit a delivery note against agreed prices",
+  "description": "Accounting checks a beverages delivery note. The agent finds the Rioja billed above the agreed price and gives the exact amount to claim.",
+  "user": "Irene Navarro",
+  "model": "claude-opus-5-5 via Claude Code"
+ }
+]

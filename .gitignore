@@ -1,0 +1,5 @@
+node_modules/
+.env
+site/
+evals/results/*.json
+!evals/results/.gitkeep

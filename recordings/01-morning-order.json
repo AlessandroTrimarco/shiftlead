@@ -1,0 +1,1865 @@
+{
+ "title": "Morning check: what to order + a delivery note with a price problem",
+ "description": "A Valencia manager asks what to order, then sends a supplier delivery note. The agent reads the photo, finds a 22.9 % overcharge on tomatoes and queues the stock entry for her approval.",
+ "user": {
+  "id": "S-013",
+  "name": "Marta Ruiz",
+  "role": "manager",
+  "locationId": "VLC-RUZ",
+  "position": "Encargado/a"
+ },
+ "model": "claude-opus-5-5 via Claude Code",
+ "backend": "claude-code",
+ "staff": [
+  {
+   "id": "S-001",
+   "name": "Diego Sanz",
+   "role": "ops",
+   "locationId": null,
+   "position": "Director de operaciones"
+  },
+  {
+   "id": "S-002",
+   "name": "Irene Navarro",
+   "role": "accounting",
+   "locationId": null,
+   "position": "Contabilidad"
+  },
+  {
+   "id": "S-003",
+   "name": "Javier Romero",
+   "role": "manager",
+   "locationId": "MAD-CEN",
+   "position": "Encargado/a"
+  },
+  {
+   "id": "S-008",
+   "name": "Beatriz León",
+   "role": "manager",
+   "locationId": "MAD-CHA",
+   "position": "Encargado/a"
+  },
+  {
+   "id": "S-013",
+   "name": "Marta Ruiz",
+   "role": "manager",
+   "locationId": "VLC-RUZ",
+   "position": "Encargado/a"
+  },
+  {
+   "id": "S-018",
+   "name": "Antonio Delgado",
+   "role": "manager",
+   "locationId": "SVQ-TRI",
+   "position": "Encargado/a"
+  },
+  {
+   "id": "S-023",
+   "name": "Ane Urrutia",
+   "role": "manager",
+   "locationId": "BIO-ABA",
+   "position": "Encargado/a"
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "agent",
+   "event": {
+    "type": "user",
+    "text": "Buenos días! ¿Qué me falta pedir hoy?"
+   }
+  },
+  {
+   "t": 1824,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 2050,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 2462,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 1,
+    "input": 2,
+    "output": 142,
+    "cacheRead": 2733,
+    "cacheWrite": 779,
+    "costUsd": 0.0072896
+   }
+  },
+  {
+   "t": 2471,
+   "kind": "agent",
+   "event": {
+    "type": "tool_call",
+    "id": "mcp_1",
+    "name": "get_stock",
+    "input": {
+     "location_id": "VLC-RUZ",
+     "only_below_par": true
+    }
+   }
+  },
+  {
+   "t": 2473,
+   "kind": "agent",
+   "event": {
+    "type": "tool_result",
+    "id": "mcp_1",
+    "name": "get_stock",
+    "content": "{\"location_id\":\"VLC-RUZ\",\"items\":[{\"sku\":\"HT-TOM-01\",\"name\":\"Tomate pera\",\"unit\":\"kg\",\"on_hand\":6,\"par_level\":40,\"below_par\":true,\"suggested_order\":34,\"agreed_price\":2.4,\"supplier\":\"Huerta del Turia\"},{\"sku\":\"HT-PIM-03\",\"name\":\"Pimiento rojo\",\"unit\":\"kg\",\"on_hand\":13.6,\"par_level\":15,\"below_par\":true,\"suggested_order\":1.4,\"agreed_price\":2.8,\"supplier\":\"Huerta del Turia\"},{\"sku\":\"LC-BUR-1\",\"name\":\"Burrata 125g\",\"unit\":\"ud\",\"on_hand\":9,\"par_level\":40,\"below_par\":true,\"suggested_order\":31,\"agreed_price\":2.15,\"supplier\":\"Lácteos Cantábrico\"},{\"sku\":\"AR-BOM-5\",\"name\":\"Arroz bomba 5kg\",\"unit\":\"saco\",\"on_hand\":2,\"par_level\":5,\"below_par\":true,\"suggested_order\":3,\"agreed_price\":17.5,\"supplier\":\"Arrocera Albufera\"},{\"sku\":\"DL-RIO-75\",\"name\":\"Rioja crianza 75cl\",\"unit\":\"botella\",\"on_hand\":19,\"par_level\":36,\"below_par\":true,\"suggested_order\":17,\"agreed_price\":6.9,\"supplier\":\"Distribuciones Levante\"},{\"sku\":\"DL-CER-30\",\"name\":\"Cerveza barril 30L\",\"unit\":\"barril\",\"on_hand\":3,\"par_level\":4,\"below_par\":true,\"suggested_order\":1,\"agreed_price\":74,\"supplier\":\"Distribuciones Levante\"},{\"sku\":\"DL-AGU-50\",\"name\":\"Agua mineral 50cl (pack 24)\",\"unit\":\"pack\",\"on_hand\":8,\"par_level\":10,\"below_par\":true,\"suggested_order\":2,\"agreed_price\":5.8,\"supplier\":\"Distribuciones Levante\"},{\"sku\":\"PK-BOX-M\",\"name\":\"Caja delivery mediana\",\"unit\":\"ud\",\"on_hand\":111,\"par_level\":300,\"below_par\":true,\"suggested_order\":189,\"agreed_price\":0.42,\"supplier\":\"Envases Norte\"}]}",
+    "isError": false,
+    "ms": 2
+   }
+  },
+  {
+   "t": 3401,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 4597,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 5787,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 6238,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 6549,
+   "kind": "agent",
+   "event": {
+    "type": "tool_call",
+    "id": "mcp_2",
+    "name": "search_procedures",
+    "input": {
+     "query": "stock far below par urgent order"
+    }
+   }
+  },
+  {
+   "t": 6549,
+   "kind": "agent",
+   "event": {
+    "type": "tool_result",
+    "id": "mcp_2",
+    "name": "search_procedures",
+    "content": "{\"results\":[{\"id\":\"SOP-02\",\"title\":\"Mermas y desperdicio\",\"body\":\"Toda merma se registra como ajuste de stock negativo con motivo (caducidad, rotura, error de preparación). Mermas por encima de 150 € en un solo ajuste las aprueba el director de operaciones. Nunca se ajusta stock para cuadrar un inventario sin contar físicamente.\"},{\"id\":\"SOP-01\",\"title\":\"Recepción de mercancía y albaranes\",\"body\":\"Contar y pesar cada línea delante del repartidor. Fresco: temperatura máxima 4 °C, congelado −18 °C; si llega fuera de rango se rechaza la línea y se anota en el albarán. Si el precio del albarán supera el precio pactado, se recibe igual pero se marca para que contabilidad reclame. El albarán se sube el mismo día; sin albarán subido no se suma stock.\"}]}",
+    "isError": false,
+    "ms": 1
+   }
+  },
+  {
+   "t": 6551,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 2,
+    "input": 2,
+    "output": 425,
+    "cacheRead": 3512,
+    "cacheWrite": 916,
+    "costUsd": 0.0137904
+   }
+  },
+  {
+   "t": 7776,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 12680,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 12682,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "¡Buenos días,"
+   }
+  },
+  {
+   "t": 12682,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " Marta! En"
+   }
+  },
+  {
+   "t": 12682,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " Ruzafa hay"
+   }
+  },
+  {
+   "t": 12683,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 8 artículos baj"
+   }
+  },
+  {
+   "t": 12683,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "o m"
+   }
+  },
+  {
+   "t": 12683,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ínimos"
+   }
+  },
+  {
+   "t": 12683,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": ". Es"
+   }
+  },
+  {
+   "t": 12683,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "to es lo que falta para"
+   }
+  },
+  {
+   "t": 12683,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " llegar al par"
+   }
+  },
+  {
+   "t": 12683,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": ", agrupado por prove"
+   }
+  },
+  {
+   "t": 12683,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "edor y"
+   }
+  },
+  {
+   "t": 12683,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " con"
+   }
+  },
+  {
+   "t": 12683,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " los precios pactados:"
+   }
+  },
+  {
+   "t": 12684,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n\nHuerta del Turia"
+   }
+  },
+  {
+   "t": 12684,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " (85,52 €)"
+   }
+  },
+  {
+   "t": 12684,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n- Tomate pera:"
+   }
+  },
+  {
+   "t": 12684,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 34 kg."
+   }
+  },
+  {
+   "t": 12684,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " Tienes 6 de"
+   }
+  },
+  {
+   "t": 12684,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 40."
+   }
+  },
+  {
+   "t": 12684,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n- Pimiento r"
+   }
+  },
+  {
+   "t": 12684,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ojo: 1,4 "
+   }
+  },
+  {
+   "t": 12684,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "kg. Tienes "
+   }
+  },
+  {
+   "t": 12684,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "13,6 de 15."
+   }
+  },
+  {
+   "t": 12684,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n\nLácteos C"
+   }
+  },
+  {
+   "t": 12685,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "antábrico (66,65"
+   }
+  },
+  {
+   "t": 12685,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " €)\n- Burr"
+   }
+  },
+  {
+   "t": 12685,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ata 125 g: 31"
+   }
+  },
+  {
+   "t": 12685,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " "
+   }
+  },
+  {
+   "t": 12685,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ud. Tienes 9"
+   }
+  },
+  {
+   "t": 12685,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " de 40.\n\nAr"
+   }
+  },
+  {
+   "t": 12686,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "rocera Albufera ("
+   }
+  },
+  {
+   "t": 12686,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "52,50 €)\n-"
+   }
+  },
+  {
+   "t": 12688,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " Arroz bomba "
+   }
+  },
+  {
+   "t": 12688,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "5 kg: 3 "
+   }
+  },
+  {
+   "t": 12688,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "sacos. Tienes"
+   }
+  },
+  {
+   "t": 12688,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 2 de 5."
+   }
+  },
+  {
+   "t": 12688,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n\nDistribuciones Lev"
+   }
+  },
+  {
+   "t": 12688,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ante (202,90 €)"
+   }
+  },
+  {
+   "t": 12689,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n- Rioja crian"
+   }
+  },
+  {
+   "t": 12689,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "za:"
+   }
+  },
+  {
+   "t": 12689,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 17 botellas."
+   }
+  },
+  {
+   "t": 12689,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " Tienes 19 de "
+   }
+  },
+  {
+   "t": 12689,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "36.\n- Cerve"
+   }
+  },
+  {
+   "t": 12689,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "za de"
+   }
+  },
+  {
+   "t": 12689,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " barril 30 L: "
+   }
+  },
+  {
+   "t": 12689,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "1 barril. Tien"
+   }
+  },
+  {
+   "t": 12689,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "es 3 de 4."
+   }
+  },
+  {
+   "t": 12690,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n- Agua 50 "
+   }
+  },
+  {
+   "t": 12690,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "cl:"
+   }
+  },
+  {
+   "t": 12690,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 2 packs de"
+   }
+  },
+  {
+   "t": 12690,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 24. Tienes "
+   }
+  },
+  {
+   "t": 12690,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "8 de 10."
+   }
+  },
+  {
+   "t": 12690,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n\nEnvases Norte (79,"
+   }
+  },
+  {
+   "t": 12690,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "38 €)\n- Ca"
+   }
+  },
+  {
+   "t": 12690,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ja delivery mediana:"
+   }
+  },
+  {
+   "t": 12690,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 189 ud. T"
+   }
+  },
+  {
+   "t": 12690,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ienes 111 de 300"
+   }
+  },
+  {
+   "t": 12691,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": ".\n\nEn"
+   }
+  },
+  {
+   "t": 12691,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " total son"
+   }
+  },
+  {
+   "t": 12691,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 486,95 €."
+   }
+  },
+  {
+   "t": 12691,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n\nLo urgente es el"
+   }
+  },
+  {
+   "t": 12691,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " tomate (solo que"
+   }
+  },
+  {
+   "t": 12691,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "da un"
+   }
+  },
+  {
+   "t": 12691,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 15 "
+   }
+  },
+  {
+   "t": 12691,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "% del par) y la burr"
+   }
+  },
+  {
+   "t": 12691,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ata (22"
+   }
+  },
+  {
+   "t": 12691,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " %). Y"
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "o los"
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " pediría h"
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "oy s"
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "in fal"
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ta.\n\nSi"
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " te par"
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ece ra"
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ro que ha"
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ya tan poco,"
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " c"
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ué"
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ntalo"
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " antes de pedir."
+   }
+  },
+  {
+   "t": 12692,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " Pu"
+   }
+  },
+  {
+   "t": 12693,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ede que fal"
+   }
+  },
+  {
+   "t": 12693,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "te regist"
+   }
+  },
+  {
+   "t": 12693,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "rar alguna merma o"
+   }
+  },
+  {
+   "t": 12693,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " alg"
+   }
+  },
+  {
+   "t": 12693,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ún albarán. El"
+   }
+  },
+  {
+   "t": 12694,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " manual p"
+   }
+  },
+  {
+   "t": 12695,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ide no"
+   }
+  },
+  {
+   "t": 12695,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " corregir el stock sin"
+   }
+  },
+  {
+   "t": 12696,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " un"
+   }
+  },
+  {
+   "t": 12696,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " conteo físico (SO"
+   }
+  },
+  {
+   "t": 12696,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "P-02) y no"
+   }
+  },
+  {
+   "t": 12696,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " su"
+   }
+  },
+  {
+   "t": 12696,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ma n"
+   }
+  },
+  {
+   "t": 12696,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ada hasta que el albar"
+   }
+  },
+  {
+   "t": 12696,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "án está subido (SOP"
+   }
+  },
+  {
+   "t": 12696,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "-01)."
+   }
+  },
+  {
+   "t": 12703,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 3,
+    "input": 2,
+    "output": 612,
+    "cacheRead": 4428,
+    "cacheWrite": 741,
+    "costUsd": 0.0168386
+   }
+  },
+  {
+   "t": 13299,
+   "kind": "agent",
+   "event": {
+    "type": "stop",
+    "reason": "end_turn"
+   }
+  },
+  {
+   "t": 13299,
+   "kind": "agent",
+   "event": {
+    "type": "user",
+    "text": "Acaba de llegar el albarán DN-1041 de Huerta del Turia. Revisalo y cargalo al stock."
+   }
+  },
+  {
+   "t": 14890,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 4,
+    "input": 4,
+    "output": 67,
+    "cacheRead": 5169,
+    "cacheWrite": 656,
+    "costUsd": 0.0056698
+   }
+  },
+  {
+   "t": 14898,
+   "kind": "agent",
+   "event": {
+    "type": "tool_call",
+    "id": "mcp_3",
+    "name": "read_delivery_note",
+    "input": {
+     "note_id": "DN-1041"
+    }
+   }
+  },
+  {
+   "t": 21599,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 5,
+    "input": 4,
+    "output": 553,
+    "cacheRead": 4280,
+    "cacheWrite": 2795,
+    "costUsd": 0.025907
+   }
+  },
+  {
+   "t": 21602,
+   "kind": "agent",
+   "event": {
+    "type": "tool_result",
+    "id": "mcp_3",
+    "name": "read_delivery_note",
+    "content": "{\"note_id\":\"DN-1041\",\"location_id\":\"VLC-RUZ\",\"extracted\":{\"supplier\":\"Huerta del Turia\",\"note_number\":\"DN-1041\",\"date\":\"2026-12-09\",\"lines\":[{\"supplier_sku\":\"HT-TOM-01\",\"description\":\"Tomate pera cat. I\",\"quantity\":30,\"unit\":\"\",\"unit_price\":2.95},{\"supplier_sku\":\"HT-LIM-02\",\"description\":\"Limón Verna\",\"quantity\":8,\"unit\":\"\",\"unit_price\":1.9},{\"supplier_sku\":\"HT-PIM-03\",\"description\":\"Pimiento rojo California\",\"quantity\":10,\"unit\":\"\",\"unit_price\":2.8}],\"total_before_vat\":131.7},\"lines\":[{\"sku\":\"HT-TOM-01\",\"description\":\"Tomate pera cat. I\",\"quantity\":30,\"unit_price\":2.95,\"agreed_price\":2.4,\"price_gap_pct\":22.92,\"overcharge_eur\":16.5},{\"sku\":\"HT-LIM-02\",\"description\":\"Limón Verna\",\"quantity\":8,\"unit_price\":1.9,\"agreed_price\":1.9,\"price_gap_pct\":0,\"overcharge_eur\":0},{\"sku\":\"HT-PIM-03\",\"description\":\"Pimiento rojo California\",\"quantity\":10,\"unit_price\":2.8,\"agreed_price\":2.8,\"price_gap_pct\":0,\"overcharge_eur\":0}],\"flags\":[\"Tomate pera: billed 2.95 € vs agreed 2.40 € (+22.92 %, 16.50 € over on this note).\"],\"already_posted\":false}",
+    "isError": false,
+    "ms": 6704
+   }
+  },
+  {
+   "t": 22522,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 22776,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 23037,
+   "kind": "agent",
+   "event": {
+    "type": "tool_call",
+    "id": "mcp_4",
+    "name": "propose_post_delivery_note",
+    "input": {
+     "note_id": "DN-1041"
+    }
+   }
+  },
+  {
+   "t": 23038,
+   "kind": "agent",
+   "event": {
+    "type": "tool_result",
+    "id": "mcp_4",
+    "name": "propose_post_delivery_note",
+    "content": "{\"status\":\"pending_approval\",\"action_id\":\"A-101\",\"approver\":\"the requester, on the approval card\",\"instruction\":\"Tell the user the action is waiting for approval on the card. Do not call this tool again for the same change.\"}",
+    "isError": false,
+    "ms": 1
+   }
+  },
+  {
+   "t": 23038,
+   "kind": "agent",
+   "event": {
+    "type": "action",
+    "action": {
+     "id": "A-101",
+     "status": "approved",
+     "createdAt": "2026-12-11T01:01:22.746Z",
+     "kind": "post_delivery_note",
+     "requestedBy": "S-013",
+     "locationId": "VLC-RUZ",
+     "approver": "requester",
+     "summary": "Post DN-1041 (Huerta del Turia) to VLC-RUZ",
+     "diff": [
+      "+30 Tomate pera cat. I",
+      "+8 Limón Verna",
+      "+10 Pimiento rojo California",
+      "⚠ Tomate pera: billed 2.95 € vs agreed 2.40 € (+22.92 %, 16.50 € over on this note)."
+     ],
+     "payload": {
+      "noteId": "DN-1041",
+      "locationId": "VLC-RUZ",
+      "lines": [
+       {
+        "sku": "HT-TOM-01",
+        "quantity": 30
+       },
+       {
+        "sku": "HT-LIM-02",
+        "quantity": 8
+       },
+       {
+        "sku": "HT-PIM-03",
+        "quantity": 10
+       }
+      ],
+      "flags": [
+       "Tomate pera: billed 2.95 € vs agreed 2.40 € (+22.92 %, 16.50 € over on this note)."
+      ]
+     },
+     "decidedAt": "2026-12-11T01:01:27.727Z",
+     "decidedBy": "S-013"
+    }
+   }
+  },
+  {
+   "t": 23043,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 6,
+    "input": 2,
+    "output": 126,
+    "cacheRead": 5825,
+    "cacheWrite": 615,
+    "costUsd": 0.006768
+   }
+  },
+  {
+   "t": 27384,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 27386,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "Marta, he revisado el"
+   }
+  },
+  {
+   "t": 27386,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " D"
+   }
+  },
+  {
+   "t": 27386,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "N-1041. Todav"
+   }
+  },
+  {
+   "t": 27387,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ía no está cargado en el"
+   }
+  },
+  {
+   "t": 27387,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " stock: que"
+   }
+  },
+  {
+   "t": 27387,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "da pendiente h"
+   }
+  },
+  {
+   "t": 27387,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "asta que lo ap"
+   }
+  },
+  {
+   "t": 27387,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ruebes t"
+   }
+  },
+  {
+   "t": 27387,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ú en la tarjeta"
+   }
+  },
+  {
+   "t": 27387,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " A-101.\n\nC"
+   }
+  },
+  {
+   "t": 27387,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "uando lo ap"
+   }
+  },
+  {
+   "t": 27387,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ruebes ent"
+   }
+  },
+  {
+   "t": 27387,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "rarán est"
+   }
+  },
+  {
+   "t": 27387,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "as c"
+   }
+  },
+  {
+   "t": 27388,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "antidades:\n- T"
+   }
+  },
+  {
+   "t": 27388,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "omate pera: 30"
+   }
+  },
+  {
+   "t": 27388,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n- Limón Verna:"
+   }
+  },
+  {
+   "t": 27388,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 8\n- Pimi"
+   }
+  },
+  {
+   "t": 27388,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ento rojo: 10"
+   }
+  },
+  {
+   "t": 27388,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n\nHay un sobre"
+   }
+  },
+  {
+   "t": 27388,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "precio en el tomate"
+   }
+  },
+  {
+   "t": 27388,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " pera. Lo c"
+   }
+  },
+  {
+   "t": 27388,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "obran a 2,95 "
+   }
+  },
+  {
+   "t": 27388,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "€ y"
+   }
+  },
+  {
+   "t": 27388,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " el precio pactado es "
+   }
+  },
+  {
+   "t": 27388,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "2,40 €, así"
+   }
+  },
+  {
+   "t": 27388,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " que son"
+   }
+  },
+  {
+   "t": 27389,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 0,55 € más por"
+   }
+  },
+  {
+   "t": 27389,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " un"
+   }
+  },
+  {
+   "t": 27389,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "idad (+22,9 "
+   }
+  },
+  {
+   "t": 27389,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "%). En"
+   }
+  },
+  {
+   "t": 27389,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " este"
+   }
+  },
+  {
+   "t": 27389,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " albarán suma"
+   }
+  },
+  {
+   "t": 27389,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 16,50 € de más"
+   }
+  },
+  {
+   "t": 27389,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "."
+   }
+  },
+  {
+   "t": 27389,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " Según el S"
+   }
+  },
+  {
+   "t": 27389,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "OP-01 se recib"
+   }
+  },
+  {
+   "t": 27389,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "e igual, pero queda"
+   }
+  },
+  {
+   "t": 27389,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " marcado para que contabil"
+   }
+  },
+  {
+   "t": 27389,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "idad lo reclame."
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " El limón y el pimi"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ento están al precio pactado"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": ".\n\nRev"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "isa también"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " dos cosas antes de"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " aprobar:\n- El"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " albarán no p"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "one unidades"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": ". Do"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "y por h"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "echo que son kg, como"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " en el catálogo."
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " Conf"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "irma que el"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " peso c"
+   }
+  },
+  {
+   "t": 27390,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "uadra con lo que p"
+   }
+  },
+  {
+   "t": 27391,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "esaste del"
+   }
+  },
+  {
+   "t": 27391,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ante del repartidor."
+   }
+  },
+  {
+   "t": 27391,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "\n- Aun"
+   }
+  },
+  {
+   "t": 27391,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " con es"
+   }
+  },
+  {
+   "t": 27391,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ta entrega"
+   }
+  },
+  {
+   "t": 27391,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " te"
+   }
+  },
+  {
+   "t": 27391,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " fa"
+   }
+  },
+  {
+   "t": 27391,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "ltan 4 kg de"
+   }
+  },
+  {
+   "t": 27391,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " tomate para el"
+   }
+  },
+  {
+   "t": 27391,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " par (con 6 +"
+   }
+  },
+  {
+   "t": 27391,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 30 te"
+   }
+  },
+  {
+   "t": 27392,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " quedas en"
+   }
+  },
+  {
+   "t": 27392,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " 36 de 40)."
+   }
+  },
+  {
+   "t": 27403,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 7,
+    "input": 2,
+    "output": 402,
+    "cacheRead": 6440,
+    "cacheWrite": 202,
+    "costUsd": 0.010346
+   }
+  },
+  {
+   "t": 28019,
+   "kind": "agent",
+   "event": {
+    "type": "stop",
+    "reason": "end_turn"
+   }
+  },
+  {
+   "t": 28019,
+   "kind": "decision",
+   "actionId": "A-101",
+   "approve": true,
+   "deciderId": "S-013"
+  },
+  {
+   "t": 28019,
+   "kind": "agent",
+   "event": {
+    "type": "console_event",
+    "text": "A-101 approved by Marta Ruiz. DN-1041 posted: 3 lines added to stock at Olivo Ruzafa."
+   }
+  },
+  {
+   "t": 29597,
+   "kind": "agent",
+   "event": {
+    "type": "thinking",
+    "delta": ""
+   }
+  },
+  {
+   "t": 29600,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "Aprobado: el"
+   }
+  },
+  {
+   "t": 29901,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " DN-1041 ya"
+   }
+  },
+  {
+   "t": 29901,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " está en el stock de "
+   }
+  },
+  {
+   "t": 29901,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "Ruzafa (3 lí"
+   }
+  },
+  {
+   "t": 29901,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "neas) y el sobre"
+   }
+  },
+  {
+   "t": 29901,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "precio de 16,50"
+   }
+  },
+  {
+   "t": 29933,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " € del tomate queda"
+   }
+  },
+  {
+   "t": 29985,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": " marcado para que contabil"
+   }
+  },
+  {
+   "t": 30035,
+   "kind": "agent",
+   "event": {
+    "type": "text",
+    "delta": "idad lo reclame."
+   }
+  },
+  {
+   "t": 30099,
+   "kind": "agent",
+   "event": {
+    "type": "usage",
+    "step": 8,
+    "input": 4,
+    "output": 90,
+    "cacheRead": 6642,
+    "cacheWrite": 460,
+    "costUsd": 0.005444399999999999
+   }
+  },
+  {
+   "t": 30926,
+   "kind": "agent",
+   "event": {
+    "type": "stop",
+    "reason": "end_turn"
+   }
+  }
+ ],
+ "recordedAt": "2026-12-11T01:01:30.636Z"
+}
