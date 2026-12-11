@@ -342,8 +342,11 @@ $("reset").onclick = async () => { await fetch("api/reset", { method: "POST" });
 
 (async function init() {
   try {
-    const r = await fetch("api/meta");
-    if (r.ok) state.meta = await r.json();
+    // The static build marks itself, so the public demo never asks for a server it does not have.
+    if (!document.querySelector('meta[name="shiftlead-static"]')) {
+      const r = await fetch("api/meta");
+      if (r.ok) state.meta = await r.json();
+    }
   } catch { /* static hosting: replay only */ }
   if (state.meta) {
     els.user.innerHTML = state.meta.users.map((u) => `<option value="${u.id}">${esc(u.name)} · ${esc(u.position)}${u.locationId ? " " + u.locationId : ""}</option>`).join("");

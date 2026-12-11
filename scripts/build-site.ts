@@ -13,8 +13,7 @@ const published = index.filter((r: { model: string }) => r.model !== "scripted")
 for (const r of published) cpSync(path.join("recordings", r.file), path.join(out, "recordings", r.file));
 writeFileSync(path.join(out, "recordings", "index.json"), JSON.stringify(published, null, 1));
 const repo = process.env.GITHUB_REPOSITORY;
-if (repo) {
-  const html = readFileSync(path.join(out, "index.html"), "utf8").replace('href="https://github.com/"', `href="https://github.com/${repo}"`);
-  writeFileSync(path.join(out, "index.html"), html);
-}
+let html = readFileSync(path.join(out, "index.html"), "utf8").replace("<head>", '<head>\n  <meta name="shiftlead-static" content="replay-only">');
+if (repo) html = html.replace('href="https://github.com/"', `href="https://github.com/${repo}"`);
+writeFileSync(path.join(out, "index.html"), html);
 console.log(`site/ ready with ${published.length} recordings`);
