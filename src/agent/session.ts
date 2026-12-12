@@ -3,15 +3,13 @@ import type { Store } from "../domain/store.ts";
 import type { PendingAction, Staff } from "../domain/types.ts";
 import { TOOL_DEFINITIONS, runTool, type ReconciledNote } from "../tools/index.ts";
 import { EFFORT, type ModelGateway, type TurnParams } from "./model.ts";
+import { costUsd } from "./pricing.ts";
 import { stablePrompt, userContext } from "./prompt.ts";
 
 type MessageParam = Anthropic.Beta.Messages.BetaMessageParam;
 type ToolResult = Anthropic.Beta.Messages.BetaToolResultBlockParam;
 
 export const MAX_STEPS = 8;
-
-/** USD per million tokens for claude-opus-5-5 (input, output, cache read, cache write 5m). */
-const PRICE = { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 };
 
 export type AgentEvent =
   | { type: "user"; text: string }
@@ -84,7 +82,7 @@ export class AgentSession {
       const cacheWrite = u.cache_creation_input_tokens ?? 0;
       emit({
         type: "usage", step, input: u.input_tokens, output: u.output_tokens, cacheRead, cacheWrite,
-        costUsd: (u.input_tokens * PRICE.input + u.output_tokens * PRICE.output + cacheRead * PRICE.cacheRead + cacheWrite * PRICE.cacheWrite) / 1e6,
+        costUsd: costUsd(this.model.name, { input: u.input_tokens, output: u.output_tokens, cacheRead, cacheWrite }),
       });
 
       // Thinking blocks and everything else go back unchanged, as the API requires.

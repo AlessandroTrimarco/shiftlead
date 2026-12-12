@@ -9,9 +9,13 @@
     "dev": "tsx src/server/main.ts",
     "start": "tsx src/server/main.ts",
     "cli": "tsx src/cli.ts",
+    "telegram": "tsx src/telegram/main.ts",
+    "telegram:invite": "tsx scripts/telegram-invite.ts",
     "test": "tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "evals": "tsx evals/run.ts",
+    "evals:compare": "tsx evals/compare.ts",
+    "dashboard": "tsx scripts/build-dashboard.ts",
     "record": "tsx scripts/record-demos.ts",
     "assets": "tsx scripts/make-delivery-notes.ts",
     "build:site": "tsx scripts/build-site.ts"

@@ -16,21 +16,13 @@ import type { Staff } from "../domain/types.ts";
 import { ShiftleadMcpServer } from "../mcp/server.ts";
 import { TOOLS, type ReconciledNote } from "../tools/index.ts";
 import { EFFORT, ExtractedNoteSchema, MODEL, type ExtractedNote, type ModelGateway } from "./model.ts";
+import { costUsd, type Usage } from "./pricing.ts";
 import { stablePrompt, userContext } from "./prompt.ts";
 import type { AgentEvent } from "./session.ts";
 
 const CLAUDE_BIN = process.env.SHIFTLEAD_CLAUDE_BIN ?? "claude";
-/** USD per million tokens for claude-opus-5-5, used for the API-equivalent cost shown in the console. */
-const PRICE = { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 };
-const cost = (u: Usage) =>
-  (u.input * PRICE.input + u.output * PRICE.output + u.cacheRead * PRICE.cacheRead + u.cacheWrite * PRICE.cacheWrite) / 1e6;
-
-interface Usage {
-  input: number;
-  output: number;
-  cacheRead: number;
-  cacheWrite: number;
-}
+/** API-equivalent cost of a Claude Code turn, at the list price of the model it ran on. */
+const cost = (u: Usage) => costUsd(MODEL, u);
 
 /**
  * Flags shared by every run. The CLI runs with no built-in tools, no user settings, no

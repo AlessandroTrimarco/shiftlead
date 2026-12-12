@@ -77,7 +77,7 @@ export class ShiftleadMcpServer {
           protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
           capabilities: { tools: { listChanged: false } },
           serverInfo: { name: "shiftlead", version: "1.0.0" },
-          instructions: "Operations tools for the Olivo restaurant group. Permissions are enforced per signed-in user.",
+          instructions: `Operations tools for the ${b.ctx.store.tenant.company} restaurant group. Permissions are enforced per signed-in user.`,
         });
       }
       case "ping":

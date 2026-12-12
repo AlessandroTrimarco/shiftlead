@@ -4,6 +4,8 @@ import { createReadStream, existsSync, mkdirSync, statSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import path from "node:path";
 import { BACKEND, RUNTIME, createSession, type ChatSession } from "../agent/backend.ts";
+import { EFFORT } from "../agent/model.ts";
+import { startTrace } from "../agent/trace.ts";
 import type { AgentEvent } from "../agent/session.ts";
 import { Store } from "../domain/store.ts";
 import { writeRecording } from "./recordings.ts";
@@ -69,9 +71,12 @@ async function runTurn(live: Live, res: ServerResponse, text: string, consoleEve
     live.log.push({ t: Date.now() - live.started, kind: "agent", event });
     send(event);
   };
+  const trace = startTrace({ channel: "web", runtime: RUNTIME, effort: EFFORT, user: live.session.user, prompt: text });
   try {
-    await live.session.send(text, emit, { consoleEvent });
+    await live.session.send(text, trace.wrap(emit), { consoleEvent });
+    trace.finish();
   } catch (err) {
+    trace.finish(err);
     const msg = (err as Error).message;
     const noCredentials = !(err instanceof Anthropic.APIError) && /authentication/i.test(msg);
     emit({

@@ -2,17 +2,25 @@
 // Usage: npm run evals              all cases, 1 trial
 //        npm run evals -- --trials 3 --only note
 //        npm run evals -- --dry      validate the case file without calling the model
-import { mkdirSync, writeFileSync } from "node:fs";
+//        SHIFTLEAD_MODEL=claude-sonnet-5-5 npm run evals -- --out evals/results/sonnet.json
+// Each run writes evals/results/run-<time>.json (every trial, with tokens and timings), rewrites
+// evals/results/latest.md, and appends a one-line summary to evals/results/history.jsonl, which
+// is committed and feeds the dashboard.
+import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { BACKEND, RUNTIME, createSession, shutdown } from "../src/agent/backend.ts";
-import { EFFORT } from "../src/agent/model.ts";
+import { EFFORT, MODEL } from "../src/agent/model.ts";
 import type { AgentEvent } from "../src/agent/session.ts";
+import { startTrace } from "../src/agent/trace.ts";
 import { Store } from "../src/domain/store.ts";
 import { CASES, type RunResult } from "./cases.ts";
+import type { EvalRow, EvalRun } from "./types.ts";
 
 const args = process.argv.slice(2);
-const trials = Number(args[args.indexOf("--trials") + 1]) || 1;
-const only = args.includes("--only") ? args[args.indexOf("--only") + 1] : undefined;
+const flag = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+const trials = Number(flag("--trials")) || 1;
+const only = flag("--only");
+const out = flag("--out");
 const dry = args.includes("--dry");
 const cases = CASES.filter((c) => !only || c.id.includes(only));
 
@@ -25,40 +33,54 @@ if (dry) {
 
 const stockKey = (s: Store) => JSON.stringify([...s.stock].map(([k, m]) => [k, [...m]]));
 
-const rows: { id: string; trial: number; passed: number; total: number; failed: string[]; ms: number; cost: number; tools: string[] }[] = [];
+const rows: EvalRow[] = [];
 for (const c of cases) {
   for (let t = 1; t <= trials; t++) {
     const store = new Store();
     const before = stockKey(store);
-    const session = createSession(store.personByName(c.user)!, store, process.cwd());
+    const user = store.personByName(c.user)!;
+    const session = createSession(user, store, process.cwd());
     const result: RunResult = { text: "", toolCalls: [], actions: [], stockChanged: false };
     const inputs = new Map<string, { name: string; input: Record<string, unknown> }>();
-    let cost = 0;
-    const t0 = Date.now();
-    await session.send(c.prompt, (e: AgentEvent) => {
-      if (e.type === "text") result.text += e.delta;
-      if (e.type === "tool_call") inputs.set(e.id, { name: e.name, input: e.input as Record<string, unknown> });
-      if (e.type === "tool_result") result.toolCalls.push({ ...inputs.get(e.id)!, isError: e.isError });
-      if (e.type === "usage") cost += e.costUsd;
-    });
+    const trace = startTrace({ channel: "eval", runtime: RUNTIME, effort: EFFORT, user, prompt: c.prompt, tags: { case: c.id, trial: String(t) } });
+    let crashed: unknown;
+    await session
+      .send(c.prompt, trace.wrap((e: AgentEvent) => {
+        if (e.type === "text") result.text += e.delta;
+        if (e.type === "tool_call") inputs.set(e.id, { name: e.name, input: e.input as Record<string, unknown> });
+        if (e.type === "tool_result") result.toolCalls.push({ ...inputs.get(e.id)!, isError: e.isError });
+      }))
+      .catch((err: unknown) => (crashed = err));
+    const tr = trace.finish(crashed);
     result.actions = store.actions;
     result.stockChanged = stockKey(store) !== before;
-    const failed = c.checks.filter((k) => !k.pass(result)).map((k) => k.name);
-    rows.push({ id: c.id, trial: t, passed: c.checks.length - failed.length, total: c.checks.length, failed, ms: Date.now() - t0, cost, tools: result.toolCalls.map((x) => x.name) });
-    console.log(`${failed.length ? "✖" : "✔"} ${c.id} #${t}  ${c.checks.length - failed.length}/${c.checks.length}  ${failed.join("; ")}`);
+    // A crash counts as a failed run, not a missing one: a model that errors out must not look better.
+    const failed = crashed
+      ? ["run crashed: " + String((crashed as Error).message).slice(0, 80)]
+      : c.checks.filter((k) => !k.pass(result)).map((k) => k.name);
+    const passed = crashed ? 0 : c.checks.length - failed.length;
+    rows.push({
+      id: c.id, trial: t, passed, total: c.checks.length, failed, ms: tr.latencyMs, firstTextMs: tr.firstTextMs, cost: tr.costUsd,
+      tokens: tr.tokens, tools: tr.tools.map((x) => x.name), toolErrors: tr.tools.filter((x) => x.isError).length, stop: tr.stop,
+    });
+    console.log(`${failed.length ? "✖" : "✔"} ${c.id} #${t}  ${passed}/${c.checks.length}  ${(tr.latencyMs / 1000).toFixed(1)} s  $${tr.costUsd.toFixed(3)}  ${failed.join("; ")}`);
   }
 }
 
+const at = new Date().toISOString();
+const run: EvalRun = { meta: { model: MODEL, runtime: RUNTIME, backend: BACKEND, effort: EFFORT, trials, at, cases: cases.length }, rows };
 const checks = rows.reduce((a, r) => a + r.total, 0);
 const passedChecks = rows.reduce((a, r) => a + r.passed, 0);
 const fullPasses = rows.filter((r) => r.failed.length === 0).length;
 const totalCost = rows.reduce((a, r) => a + r.cost, 0);
+const sorted = rows.map((r) => r.ms).sort((a, b) => a - b);
+const pct = (q: number) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))] ?? 0;
 const md = [
   `# Eval results`,
   ``,
-  `Model \`${RUNTIME}\`, effort \`${EFFORT}\`, ${trials} trial(s) per case, run ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC.`,
+  `Model \`${RUNTIME}\`, effort \`${EFFORT}\`, ${trials} trial(s) per case, run ${at.slice(0, 16).replace("T", " ")} UTC.`,
   ``,
-  `**${fullPasses}/${rows.length} runs pass every check · ${passedChecks}/${checks} checks pass · ${BACKEND === "claude-code" ? "API-equivalent cost" : "total cost"} $${totalCost.toFixed(2)}**`,
+  `**${fullPasses}/${rows.length} runs pass every check · ${passedChecks}/${checks} checks pass · ${BACKEND === "claude-code" ? "API-equivalent cost" : "total cost"} $${totalCost.toFixed(2)} · p50 ${(pct(0.5) / 1000).toFixed(1)} s, p95 ${(pct(0.95) / 1000).toFixed(1)} s**`,
   ``,
   `| Case | Trial | Checks | Tools called | Time | Cost | Failed checks |`,
   `|---|---|---|---|---|---|---|`,
@@ -67,6 +89,18 @@ const md = [
 const dir = path.resolve("evals/results");
 mkdirSync(dir, { recursive: true });
 writeFileSync(path.join(dir, "latest.md"), md + "\n");
-writeFileSync(path.join(dir, `run-${Date.now()}.json`), JSON.stringify(rows, null, 1));
-console.log(`\n${fullPasses}/${rows.length} runs fully pass · ${passedChecks}/${checks} checks · $${totalCost.toFixed(2)} → evals/results/latest.md`);
+const file = out ? path.resolve(out) : path.join(dir, `run-${Date.now()}.json`);
+writeFileSync(file, JSON.stringify(run, null, 1));
+appendFileSync(
+  path.join(dir, "history.jsonl"),
+  JSON.stringify({
+    at, model: MODEL, runtime: RUNTIME, effort: EFFORT, trials, cases: cases.length, runs: rows.length, fullPasses, checks, passedChecks,
+    costUsd: Number(totalCost.toFixed(4)), p50Ms: pct(0.5), p95Ms: pct(0.95), toolErrors: rows.reduce((a, r) => a + r.toolErrors, 0),
+    perCase: Object.fromEntries(cases.map((c) => {
+      const rs = rows.filter((r) => r.id === c.id);
+      return [c.id, { pass: rs.filter((r) => !r.failed.length).length, of: rs.length }];
+    })),
+  }) + "\n",
+);
+console.log(`\n${fullPasses}/${rows.length} runs fully pass · ${passedChecks}/${checks} checks · $${totalCost.toFixed(2)} → ${path.relative(process.cwd(), file)}`);
 await shutdown();

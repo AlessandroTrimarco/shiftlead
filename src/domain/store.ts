@@ -1,6 +1,5 @@
-import {
-  DELIVERY_NOTES, ITEMS, LOCATIONS, TODAY, buildSales, buildShifts, buildStaff, buildStock, round2,
-} from "./seed.ts";
+import { ITEMS, TODAY, buildSales, buildShifts, buildStaff, buildStock, round2 } from "./seed.ts";
+import { OLIVO, type TenantProfile } from "./tenants.ts";
 import type {
   ActionKind, AuditEntry, DailySales, DeliveryNoteFixture, Item, Location, PendingAction, Shift, Staff,
 } from "./types.ts";
@@ -15,21 +14,28 @@ export const OPS_APPROVAL_THRESHOLD_EUR = 150;
  */
 export class Store {
   readonly today = TODAY;
-  readonly locations: Location[] = LOCATIONS;
   readonly items: Item[] = ITEMS;
-  readonly staff: Staff[] = buildStaff();
-  readonly sales: DailySales[] = buildSales();
-  readonly stock = buildStock();
-  readonly shifts: Shift[] = buildShifts(this.staff);
-  readonly deliveryNotes: DeliveryNoteFixture[] = DELIVERY_NOTES;
+  readonly locations: Location[];
+  readonly staff: Staff[];
+  readonly sales: DailySales[];
+  readonly stock: Map<string, Map<string, number>>;
+  readonly shifts: Shift[];
+  readonly deliveryNotes: DeliveryNoteFixture[];
   readonly postedNotes = new Set<string>();
   readonly actions: PendingAction[] = [];
   readonly audit: AuditEntry[] = [];
   private seq = 100;
   private clock: () => string;
 
-  constructor(clock: () => string = () => new Date().toISOString()) {
+  /** One Store is one company. Two tenants never share a Store, so isolation does not depend on a filter. */
+  constructor(clock: () => string = () => new Date().toISOString(), readonly tenant: TenantProfile = OLIVO) {
     this.clock = clock;
+    this.locations = tenant.locations;
+    this.staff = buildStaff(tenant);
+    this.sales = buildSales(70, tenant);
+    this.stock = buildStock(tenant);
+    this.shifts = buildShifts(this.staff, tenant);
+    this.deliveryNotes = tenant.deliveryNotes;
   }
 
   location(id: string): Location | undefined {

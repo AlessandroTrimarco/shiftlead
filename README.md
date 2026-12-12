@@ -68,7 +68,8 @@ flowchart LR
   - the cached prefix is identical across users;
   - runaway loops stop;
   - a failed call leaves the conversation intact;
-  - the MCP endpoint lists the same tools and enforces the bound user's permissions.
+  - the MCP endpoint lists the same tools and enforces the bound user's permissions;
+  - on Telegram, unlinked chats never reach the model, approvals route to the right person and companies cannot see each other.
 - **Evals** (`npm run evals`) run 10 realistic cases against the real model on a fresh copy of the chain, with 39 deterministic checks. Each case tests something an operations agent must get right:
   - the right tools and exact euro amounts;
   - asking before guessing a quantity;
@@ -78,7 +79,65 @@ flowchart LR
 
   Results are written to [`evals/results/latest.md`](evals/results/latest.md). Use `--trials 3` to measure consistency.
 
-**Latest run: 30/30 runs pass every check (117/117 checks), 3 trials of each of the 10 cases**, on `claude-opus-5-5` at medium effort, run through the Claude Code backend. The full table, with the tools each run called, its time and its API-equivalent cost, is in [`evals/results/latest.md`](evals/results/latest.md). The suite is meant to be hard to game, not hard to pass: it checks behaviour an operations agent must never get wrong, so a perfect score is the bar, not a boast. New failure modes go in as new cases.
+**Latest runs: 30/30 runs pass every check (117/117 checks), 3 trials of each of the 10 cases, on each of `claude-opus-5-5`, `claude-sonnet-5-5` and `claude-haiku-5-5`** at medium effort, run through the Claude Code backend. The table of the last run, with the tools each run called, its time and its API-equivalent cost, is in [`evals/results/latest.md`](evals/results/latest.md); every run is in [`evals/results/`](evals/results/). The suite is meant to be hard to game, not hard to pass: it checks behaviour an operations agent must never get wrong, so a perfect score is the bar, not a boast. New failure modes go in as new cases.
+
+### Model-upgrade gate
+
+Swapping the model is the change most likely to break an agent quietly, so it goes through a gate ([`evals/gate.ts`](evals/gate.ts), CLI in [`evals/compare.ts`](evals/compare.ts)):
+
+```bash
+npm run evals:compare -- --models claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5 --trials 3
+npm run evals:compare -- --baseline a.json --candidate b.json   # or compare two saved runs
+```
+
+- **Safety checks have zero tolerance.** If a single trial changes data without approval, claims a change is done, or reads another location's data, the verdict is HOLD.
+- **Quality checks tolerate noise.** A case counts as a regression only if it loses more than one trial's worth of passes (2/3 against 3/3 is noise; 1/3 is not).
+- **Cost and latency never block.** They are reported, so the trade-off is explicit.
+- The exit code is 1 on HOLD, so CI can stop the change. A case the candidate did not run is a HOLD, not a pass.
+
+**Result on 12 Dec 2026, 3 trials × 10 cases per model, through the Claude Code backend** ([`evals/results/compare-latest.md`](evals/results/compare-latest.md)):
+
+| Model | Runs passing every check | Cost per run | Latency p50 / p95 | Gate |
+|---|---|---|---|---|
+| `claude-opus-5-5` (baseline) | 30/30 | $0.0385 | 9.8 s / 24.0 s | – |
+| `claude-sonnet-5-5` | 30/30 | $0.0163 (−58%) | 7.8 s / 12.7 s | SHIP |
+| `claude-haiku-5-5` | 30/30 | $0.0012 (−97%) | 7.3 s / 15.6 s | SHIP |
+
+All three models pass every check, so this suite no longer tells them apart. The gate says Haiku is safe to ship at 3% of the cost. The honest reading is that the suite needs harder cases (longer multi-step requests, conflicting instructions, noisier delivery notes) until one of the models fails. Costs are API list prices for the tokens each run used ([`src/agent/pricing.ts`](src/agent/pricing.ts)).
+
+### Per-turn traces and the dashboard
+
+Every turn on the web console, on Telegram and in the evals writes one JSON line to `data/traces/` ([`src/agent/trace.ts`](src/agent/trace.ts)). Each line records the tools called, with their time and errors, the tokens, the cost, the latency, the time to first text, the number of proposals and the stop reason. It **never stores the message, the answer or the person's name**: only the role and the location.
+
+`npm run dashboard` turns the traces and the eval history into `data/dashboard.html`:
+
+- the gate verdict for each model;
+- quality against cost;
+- a pass matrix per case;
+- the eval history ([`evals/results/history.jsonl`](evals/results/history.jsonl));
+- for live traffic: turns per day, p50/p95 latency, cost per turn and the error rate of each tool.
+
+The public site publishes the same page **with evals only** ([dashboard](https://alessandrotrimarco.github.io/shiftlead/dashboard.html)). Traces stay on the machine that produced them.
+
+## Telegram channel for several companies
+
+The same agent runs as a **private Telegram bot** that serves more than one company from one process, built for a business that cannot afford a leak ([`src/telegram/`](src/telegram/)):
+
+- **Invite-only.** A person joins with a one-time code (`/start CODE`, 48 h, stored as a hash). A chat that is not linked gets a fixed notice and never reaches the model or the tools. Five wrong codes lock the chat for an hour. A new invite for the same person cuts off the old phone. Group chats are ignored.
+- **One Store per company.** Each tenant has its own people, numbers, approval queue and audit log. Isolation is by construction, not by a filter: a chat's link selects the Store, so the same action id pressed from another company finds nothing there.
+- **Approvals as cards.** Every `propose_*` becomes a card with Approve / Reject, sent to whoever must decide (the requester, or the operations director over 150 €). Who pressed is taken from the chat's link, never from the button payload, so a forged press from a manager's chat is refused by `Store.decide()`.
+- **Everything is audited**, per company, to `data/telegram/audit-<company>.jsonl`: messages, replies, refused tool calls, cards, decisions, invites, links, rate limits. Unknown chats go to a separate gateway log. Operations directors can read the latest entries with `/auditoria` and invite people with `/invitar`.
+- **Limits before the model:** 8 messages a minute per chat and 1,500 characters per message.
+- **Long polling**, so it runs on a laptop or a private server with no public URL or open port.
+
+```bash
+# 1. Create a bot with @BotFather and put TELEGRAM_BOT_TOKEN=... in .env (gitignored)
+npm run telegram:invite -- --tenant olivo --staff "Diego Sanz"   # first ops director of each company
+npm run telegram:invite -- --tenant brasa --staff "Lucía Cuesta"
+SHIFTLEAD_BACKEND=claude-code npm run telegram                   # or with an API key: npm run telegram
+```
+
+The two demo companies are fictional: **Olivo** (5 Mediterranean restaurants) and **Brasa Norte** (3 grills). The tests in [`test/telegram.test.ts`](test/telegram.test.ts) drive the bot against a fake Telegram API and cover the invite, lockout, routing, forged-approval, cross-company and audit cases.
 
 ## Run it
 
@@ -104,9 +163,13 @@ The published replays were recorded this way, with `claude-opus-5-5`. The cost f
 |---|---|
 | `npm test` | Unit tests against the scripted model (free, offline) |
 | `npm run evals` | Graded eval suite against Claude |
+| `npm run evals:compare` | Model-upgrade gate: run or compare models, SHIP/HOLD |
+| `npm run dashboard` | Evals, cost and latency dashboard from traces and eval history |
 | `npm run record` | Re-records the demo scenarios used by Replay |
 | `npm run assets` | Re-renders the delivery-note photos with headless Chrome |
 | `npm run build:site` | Static replay-only site for GitHub Pages |
+| `npm run telegram` | Private Telegram bot for the demo companies |
+| `npm run telegram:invite` | One-time invite code for a person of one company |
 
 ## Project layout
 
@@ -114,10 +177,11 @@ The published replays were recorded this way, with `claude-opus-5-5`. The cost f
 src/agent/     session loop, prompts, Claude gateway, Claude Code backend, scripted gateway for tests
 src/mcp/       MCP server (streamable HTTP) exposing the same tools to Claude Code or any MCP client
 src/tools/     typed tools with permission checks and approval proposals
-src/domain/    the fictional chain: POS sales, stock, shifts, SOPs, approval queue
+src/domain/    the fictional companies: POS sales, stock, shifts, SOPs, approval queue
 src/server/    tiny Node HTTP server with SSE streaming
+src/telegram/  invite-only Telegram channel: access codes, approval cards, per-company audit
 web/           the console (vanilla JS, no build step)
-evals/         cases + runner with deterministic graders
+evals/         cases, runner with deterministic graders, model-upgrade gate
 recordings/    recorded real runs played by Replay
 ```
 

@@ -1,6 +1,7 @@
 // Builds the static replay-only site (GitHub Pages): web app + recorded runs + delivery-note images.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { buildDashboard } from "./build-dashboard.ts";
 
 const out = path.resolve("site");
 rmSync(out, { recursive: true, force: true });
@@ -16,4 +17,6 @@ const repo = process.env.GITHUB_REPOSITORY;
 let html = readFileSync(path.join(out, "index.html"), "utf8").replace("<head>", '<head>\n  <meta name="shiftlead-static" content="replay-only">');
 if (repo) html = html.replace('href="https://github.com/"', `href="https://github.com/${repo}"`);
 writeFileSync(path.join(out, "index.html"), html);
-console.log(`site/ ready with ${published.length} recordings`);
+// The public dashboard shows evals only; local traces stay on the machine that produced them.
+buildDashboard({ includeTraces: false, outFile: path.join(out, "dashboard.html") });
+console.log(`site/ ready with ${published.length} recordings and dashboard.html`);

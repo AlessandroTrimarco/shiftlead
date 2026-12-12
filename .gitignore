@@ -3,3 +3,6 @@ node_modules/
 site/
 evals/results/*.json
 !evals/results/.gitkeep
+!evals/results/compare-latest.json
+!evals/results/model-*.json
+data/
